@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepSeek Chat Demo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🤖 DeepSeek</h2>
+                <div class="demo-badge">演示版</div>
+                <div class="balance-info">
+                    <span>余额</span>
+                    <span id="balance">9.99</span>
+                    <span>元</span>
+                </div>
+            </div>
+            
+            <div class="new-chat-btn" id="newChatBtn">
+                <span>➕</span> 新对话
+            </div>
+            
+            <div class="chat-history">
+                <h3>历史对话</h3>
+                <div id="historyList">
+                    <!-- 历史对话列表会动态加载 -->
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="model-info">
+                    <select id="modelSelect">
+                        <option value="demo-chat">通用模型</option>
+                        <option value="demo-reasoner">推理模型</option>
+                    </select>
+                </div>
+                <div class="app-info">
+                    <span>🎯 演示版 · 无需API密钥</span>
+                    <a href="#" id="githubLink" target="_blank">GitHub</a>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- 主聊天区域 -->
+        <main class="chat-main">
+            <div class="chat-header">
+                <div>
+                    <h3>AI 助手 <span class="demo-tag">演示版</span></h3>
+                    <p class="demo-note">⚠️ 这是模拟回复，展示界面效果</p>
+                </div>
+                <button class="clear-btn" id="clearBtn">清空对话</button>
+            </div>
+            
+            <div class="messages-container" id="messagesContainer">
+                <div class="message assistant">
+                    <div class="avatar">🤖</div>
+                    <div class="content">
+                        你好！我是 DeepSeek AI 助手（演示版）。<br><br>
+                        这是一个完全免费的演示项目，不需要任何API密钥。<br>
+                        你可以体验完整的聊天界面功能，所有回复都是模拟的。<br><br>
+                        有什么想聊的吗？
+                        <div class="message-time">刚刚</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="input-container">
+                <textarea 
+                    id="userInput" 
+                    placeholder="输入消息... (Shift+Enter换行, Enter发送)"
+                    rows="1"
+                ></textarea>
+                <button class="send-btn" id="sendBtn">发送</button>
+            </div>
+            
+            <div class="token-usage" id="tokenUsage"></div>
+        </main>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
